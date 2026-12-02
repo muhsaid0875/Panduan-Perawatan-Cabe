@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Lengkap Merawat Tanaman Cabai</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        chili: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                        },
+                        leaf: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-leaf-600 selection:text-white">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-chili-600 to-chili-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-stone-900 block leading-none">AgroCabai</span>
+                        <span class="text-xs text-leaf-700 font-medium">Panduan Budidaya</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                    <a href="#tahapan" class="hover:text-leaf-700 transition-colors">Tahap Perawatan</a>
+                    <a href="#kalkulator" class="hover:text-leaf-700 transition-colors">Kalkulator Tanam</a>
+                    <a href="#hama" class="hover:text-leaf-700 transition-colors">Klinik Hama</a>
+                    <a href="#checklist" class="hover:text-leaf-700 transition-colors">Checklist Harian</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-stone-600 hover:bg-stone-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-4 space-y-2">
+            <a href="#tahapan" class="block px-3 py-2 rounded-lg text-base font-medium text-stone-700 hover:bg-leaf-50 hover:text-leaf-700">Tahap Perawatan</a>
+            <a href="#kalkulator" class="block px-3 py-2 rounded-lg text-base font-medium text-stone-700 hover:bg-leaf-50 hover:text-leaf-700">Kalkulator Tanam</a>
+            <a href="#hama" class="block px-3 py-2 rounded-lg text-base font-medium text-stone-700 hover:bg-leaf-50 hover:text-leaf-700">Klinik Hama</a>
+            <a href="#checklist" class="block px-3 py-2 rounded-lg text-base font-medium text-stone-700 hover:bg-leaf-50 hover:text-leaf-700">Checklist Harian</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-leaf-900 via-leaf-800 to-stone-900 text-white py-16 sm:py-24">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-leaf-700/60 border border-leaf-500/30 text-leaf-100 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-chili-500 animate-pulse"></span>
+                        Panduan Praktis Lahan & Polybag
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                        Rahasia Merawat Tanaman Cabai Agar <span class="text-chili-500">Berbuah Lebat</span> & Sehat
+                    </h1>
+                    <p class="text-stone-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Pelajari langkah demi langkah budidaya cabai rawit, merah keriting, hingga cabai besar. Mulai dari racikan media tanam, jadwal pemupukan vegetatif-generatif, hingga cara ampuh membasmi hama keriting daun.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#tahapan" class="px-6 py-3.5 rounded-xl bg-chili-600 hover:bg-chili-500 text-white font-semibold shadow-lg shadow-chili-600/30 transition-all flex items-center gap-2">
+                            <span>Mulai Belajar</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#kalkulator" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold border border-white/15 transition-all flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            <span>Hitung Media & Pupuk</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Stats / Info Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-5 shadow-2xl">
+                        <h3 class="font-semibold text-lg text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                            Parameter Ideal Cabai
+                        </h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-stone-900/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-amber-400 mb-1"><i data-lucide="sun" class="w-5 h-5"></i></div>
+                                <div class="text-xs text-stone-400">Sinar Matahari</div>
+                                <div class="font-bold text-base sm:text-lg">6 - 8 Jam/Hari</div>
+                            </div>
+                            <div class="bg-stone-900/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-sky-400 mb-1"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+                                <div class="text-xs text-stone-400">Penyiraman</div>
+                                <div class="font-bold text-base sm:text-lg">1 - 2x Sehari</div>
+                            </div>
+                            <div class="bg-stone-900/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-leaf-400 mb-1"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
+                                <div class="text-xs text-stone-400">pH Tanah Ideal</div>
+                                <div class="font-bold text-base sm:text-lg">6.0 - 6.8</div>
+                            </div>
+                            <div class="bg-stone-900/50 p-4 rounded-xl border border-white/10">
+                                <div class="text-chili-400 mb-1"><i data-lucide="calendar-check" class="w-5 h-5"></i></div>
+                                <div class="text-xs text-stone-400">Mulai Panen</div>
+                                <div class="font-bold text-base sm:text-lg">75 - 90 HST*</div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-stone-400">*HST: Hari Setelah Tanam (bervariasi tergantung varietas cabai).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- Section 1: 7 Tahapan Perawatan -->
+        <section id="tahapan" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-leaf-700 bg-leaf-100 px-3 py-1 rounded-full">Panduan Inti</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">7 Langkah Perawatan Tanaman Cabai</h2>
+                <p class="text-stone-600 text-sm sm:text-base">Pilih setiap tahapan di bawah ini untuk melihat detail teknik perawatan dari persiapan lahan hingga masa panen.</p>
+            </div>
+
+            <!-- Interactive Stage Tabs -->
+            <div class="flex overflow-x-auto pb-2 gap-2 sm:justify-center no-scrollbar" id="stage-tabs">
+                <button onclick="selectStage(0)" class="stage-btn active whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-leaf-700 text-white shadow-sm">
+                    1. Media & Lokasi
+                </button>
+                <button onclick="selectStage(1)" class="stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                    2. Penyiraman
+                </button>
+                <button onclick="selectStage(2)" class="stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                    3. Pemupukan
+                </button>
+                <button onclick="selectStage(3)" class="stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                    4. Perempelan
+                </button>
+                <button onclick="selectStage(4)" class="stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                    5. Pasang Ajir
+                </button>
+                <button onclick="selectStage(5)" class="stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200">
+                    6. Masa Panen
+                </button>
+            </div>
+
+            <!-- Stage Content Card -->
+            <div id="stage-display" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 transition-all">
+                <!-- Content injected by JS -->
+            </div>
+        </section>
+
+        <!-- Section 2: Kalkulator Media Tanam & Dosis Pupuk -->
+        <section id="kalkulator" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-stone-900 to-stone-800 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-leaf-500/20 text-leaf-300 text-xs font-semibold">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            Alat Bantu Praktis
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold">Kalkulator Media & Pupuk</h2>
+                        <p class="text-stone-300 text-sm leading-relaxed">
+                            Masukkan jumlah polybag atau tanaman cabai yang Anda miliki untuk menghitung kebutuhan campuran media tanam (2:1:1) serta dosis pupuk kocor NPK yang disarankan.
+                        </p>
+
+                        <div class="pt-2 space-y-4">
+                            <div>
+                                <label for="plant-count" class="block text-xs font-medium text-stone-300 mb-1.5">Jumlah Tanaman / Polybag (Ukuran 35x35 cm)</label>
+                                <div class="flex items-center gap-3">
+                                    <input type="number" id="plant-count" value="10" min="1" max="1000" oninput="calculateNeeds()"
+                                        class="w-full px-4 py-3 rounded-xl bg-stone-800 border border-stone-600 text-white font-bold text-lg focus:outline-none focus:border-leaf-500">
+                                    <span class="text-stone-400 font-medium whitespace-nowrap">Tanaman</span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-stone-300 mb-1.5">Fase Pertumbuhan Saat Ini</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button type="button" id="btn-phase-veg" onclick="setCalcPhase('vegetatif')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-leaf-600 text-white border border-leaf-500 transition-all">
+                                        Vegetatif (1-4 Minggu)
+                                    </button>
+                                    <button type="button" id="btn-phase-gen" onclick="setCalcPhase('generatif')" class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 border border-stone-600 hover:bg-stone-700 transition-all">
+                                        Generatif (Berbunga)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-6 space-y-6">
+                        <div>
+                            <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-400 mb-3">Kebutuhan Media Tanam (Perbandingan 2 : 1 : 1)</h3>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="bg-stone-900/80 p-3.5 rounded-xl border border-stone-700">
+                                    <div class="text-xs text-stone-400">Tanah Gembur</div>
+                                    <div class="text-lg sm:text-2xl font-bold text-amber-400 mt-1"><span id="res-soil">50</span> <span class="text-xs font-normal text-stone-400">Liter</span></div>
+                                </div>
+                                <div class="bg-stone-900/80 p-3.5 rounded-xl border border-stone-700">
+                                    <div class="text-xs text-stone-400">Kompos/Kandang</div>
+                                    <div class="text-lg sm:text-2xl font-bold text-leaf-400 mt-1"><span id="res-compost">25</span> <span class="text-xs font-normal text-stone-400">Liter</span></div>
+                                </div>
+                                <div class="bg-stone-900/80 p-3.5 rounded-xl border border-stone-700">
+                                    <div class="text-xs text-stone-400">Sekam Bakar</div>
+                                    <div class="text-lg sm:text-2xl font-bold text-stone-200 mt-1"><span id="res-husk">25</span> <span class="text-xs font-normal text-stone-400">Liter</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-5">
+                            <h3 class="text-sm font-semibold uppercase tracking-wider text-stone-400 mb-3">Rekomendasi Pemupukan Kocor (Per 10–14 Hari)</h3>
+                            <div class="bg-leaf-900/40 border border-leaf-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-xs text-leaf-300 font-medium" id="res-fert-type">Pupuk NPK 16-16-16 (Seimbang)</div>
+                                    <div class="text-xl sm:text-2xl font-bold text-white mt-0.5"><span id="res-fert-gram">50</span> gram + <span id="res-water">10</span> Liter Air</div>
+                                    <div class="text-xs text-stone-300 mt-1" id="res-fert-note">Kocorkan 200-250 ml larutan per pangkal batang tanaman.</div>
+                                </div>
+                                <div class="shrink-0">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-leaf-500/20 text-leaf-300 text-xs font-semibold">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                        Dosis Aman
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Klinik Hama & Penyakit -->
+        <section id="hama" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-chili-700 bg-chili-100 px-3 py-1 rounded-full">Diagnosa & Solusi</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Klinik Hama & Penyakit Cabai</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">Periksa bagian bawah daun minimal 2–3 hari sekali. Cari gejala yang dialami tanaman Anda.</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="pest-search" onkeyup="filterPests()" placeholder="Cari gejala (misal: keriting, busuk)..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-chili-500 focus:ring-2 focus:ring-chili-500/20">
+                </div>
+            </div>
+
+            <div id="pest-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Cards injected by JS -->
+            </div>
+        </section>
+
+        <!-- Section 4: Interactive Care Checklist -->
+        <section id="checklist" class="scroll-mt-24">
+            <div class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-5 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-stone-900">Checklist Rutinitas Perawatan</h2>
+                        <p class="text-sm text-stone-500 mt-1">Tandai tugas perawatan yang sudah Anda lakukan hari ini atau minggu ini.</p>
+                    </div>
+                    <button onclick="resetChecklist()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg text-xs font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Reset Checklist
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="checklist-container">
+                    <!-- Checklist items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-10 border-t border-stone-800 mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-white font-bold">
+                <i data-lucide="flame" class="w-5 h-5 text-chili-500"></i>
+                <span>AgroCabai</span>
+            </div>
+            <p class="text-xs text-center sm:text-right">
+                Panduan Budidaya Tanaman Cabai Skala Rumahan & Kebun. Selamat berkebun dan semoga panen melimpah!
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Data untuk 6 Tahapan Perawatan
+        const stagesData = [
+            {
+                title: "1. Persiapan Media Tanam & Lokasi",
+                subtitle: "Fondasi utama agar akar tumbuh leluasa dan terhindar dari jamur.",
+                icon: "sprout",
+                color: "leaf",
+                points: [
+                    {
+                        heading: "Kebutuhan Sinar Matahari Penuh",
+                        desc: "Cabai membutuhkan sinar matahari minimal 6–8 jam per hari. Kekurangan cahaya menyebabkan etiolasi (tanaman tumbuh tinggi kurus) dan bunga mudah rontok."
+                    },
+                    {
+                        heading: "Racikan Media Tanam (Pot/Polybag)",
+                        desc: "Campurkan tanah gembur, pupuk kandang/kompos matang, dan sekam bakar dengan perbandingan 2 : 1 : 1. Pastikan lubang drainase di bawah pot lancar."
+                    },
+                    {
+                        heading: "Pengaturan pH Tanah",
+                        desc: "pH ideal berada di kisaran 6,0 – 6,8. Jika tanah terlalu asam, taburkan kapur pertanian (dolomit) 1–2 minggu sebelum pindah tanam."
+                    }
+                ],
+                tip: "Gunakan polybag minimal ukuran 35x35 cm atau 40x40 cm agar perakaran cabai bisa berkembang maksimal."
+            },
+            {
+                title: "2. Teknik Penyiraman yang Tepat",
+                subtitle: "Menjaga kelembapan tanpa membuat akar tergenang air.",
+                icon: "droplets",
+                color: "sky",
+                points: [
+                    {
+                        heading: "Frekuensi Penyiraman",
+                        desc: "Siram 1–2 kali sehari (pagi pukul 06.00–08.00 dan sore pukul 16.00–17.30) saat cuaca terik. Saat musim hujan, cek kelembapan tanah terlebih dahulu."
+                    },
+                    {
+                        heading: "Hindari Membasahi Daun di Malam Hari",
+                        desc: "Siram langsung ke bagian pangkal/media tanam. Daun yang basah semalaman memicu tumbuhnya jamur patek (antraknosa)."
+                    },
+                    {
+                        heading: "Waspada Overwatering",
+                        desc: "Media tanam yang terlalu becek menyebabkan busuk akar dan layu bakteri yang sulit disembuhkan."
+                    }
+                ],
+                tip: "Tusukkan jari sedalam 2-3 cm ke dalam tanah. Jika masih terasa basah dan dingin, tunda penyiraman."
+            },
+            {
+                title: "3. Pemupukan Berkala (Vegetatif & Generatif)",
+                subtitle: "Memberikan nutrisi tepat sasaran sesuai usia tanaman.",
+                icon: "flask-conical",
+                color: "amber",
+                points: [
+                    {
+                        heading: "Fase Vegetatif (Usia 1–4 Minggu)",
+                        desc: "Fokus pada Nitrogen (N) untuk akar, batang, dan daun. Gunakan NPK 16-16-16 (1 sendok teh dilarutkan dalam 1 liter air) kocorkan setiap 10–14 hari."
+                    },
+                    {
+                        heading: "Fase Generatif (Mulai Berbunga & Berbuah)",
+                        desc: "Kurangi Nitrogen, perbanyak Fosfor (P) dan Kalium (K) agar bunga tidak rontok dan buah lebat. Gunakan MKP, KNO3 Putih, atau NPK Grower."
+                    },
+                    {
+                        heading: "Nutrisi Tambahan (Kalsium)",
+                        desc: "Semprotkan atau kocorkan pupuk Kalsium (Ca) saat mulai berbunga untuk memperkuat tangkai bunga dan mencegah busuk ujung buah."
+                    }
+                ],
+                tip: "Jangan memupuk saat terik matahari siang hari karena penguapan tinggi dapat membuat akar terbakar."
+            },
+            {
+                title: "4. Pemangkasan (Pruning) & Perempelan",
+                subtitle: "Memfokuskan energi tanaman ke cabang produktif dan buah.",
+                icon: "scissors",
+                color: "leaf",
+                points: [
+                    {
+                        heading: "Rempel Tunas Air",
+                        desc: "Buang tunas-tunas kecil yang tumbuh di ketiak daun di bawah cabang utama (cabang Y) agar nutrisi tidak terbuang sia-sia."
+                    },
+                    {
+                        heading: "Potong Pucuk (Topping) - Opsional",
+                        desc: "Potong pucuk utama saat tanaman memiliki 4–6 pasang daun sejati untuk merangsang tumbuhnya banyak cabang samping."
+                    },
+                    {
+                        heading: "Pangkas Daun Tua",
+                        desc: "Buang daun bagian bawah yang sudah menguning atau menyentuh tanah untuk menjaga sirkulasi udara tetap lancar."
+                    }
+                ],
+                tip: "Lakukan perempelan di pagi hari yang cerah agar luka bekas potongan cepat mengering dan tidak terinfeksi jamur."
+            },
+            {
+                title: "5. Pemasangan Ajir (Penopang Batang)",
+                subtitle: "Melindungi tanaman dari patah akibat angin dan beban buah.",
+                icon: "shield",
+                color: "stone",
+                points: [
+                    {
+                        heading: "Waktu Pemasangan",
+                        desc: "Pasang ajir sedini mungkin (saat usia 2–3 minggu setelah tanam) sebelum akar menyebar luas agar tidak melukai perakaran."
+                    },
+                    {
+                        heading: "Jarak & Bahan Ajir",
+                        desc: "Gunakan bilah bambu atau kayu sepanjang 1–1,5 meter. Tancapkan berjarak 5–10 cm dari pangkal batang utama."
+                    },
+                    {
+                        heading: "Teknik Mengikat Angka 8",
+                        desc: "Ikat batang ke ajir menggunakan tali rafia dengan simpul longgar membentuk angka 8 agar batang tetap punya ruang untuk membesar."
+                    }
+                ],
+                tip: "Ajir yang kokoh sangat krusial saat cabai memasuki masa panen raya karena bobot buah bisa menarik batang hingga roboh."
+            },
+            {
+                title: "6. Masa Panen & Pascapanen",
+                subtitle: "Memetik hasil dengan cara yang benar agar tanaman terus berbuah.",
+                icon: "shopping-basket",
+                color: "chili",
+                points: [
+                    {
+                        heading: "Waktu Panen Pertama",
+                        desc: "Cabai umumnya mulai siap dipanen pada usia 75–90 hari setelah tanam (HST), ditandai dengan warna buah merah merata (atau hijau tua sesuai varietas)."
+                    },
+                    {
+                        heading: "Cara Memetik yang Benar",
+                        desc: "Petik buah beserta tangkainya ke arah atas secara hati-hati. Jangan meninggalkan tangkai buah di batang karena bisa membusuk."
+                    },
+                    {
+                        heading: "Panen Rutin Merangsang Bunga Baru",
+                        desc: "Lakukan pemetikan setiap 3–5 hari sekali pada pagi atau sore hari. Semakin rutin dipanen, tanaman akan terangsang membentuk bunga baru."
+                    }
+                ],
+                tip: "Setelah panen raya pertama selesai, berikan kembali pupuk susulan NPK seimbang + KNO3 agar tanaman berbuah pada periode kedua."
+            }
+        ];
+
+        // Data Hama dan Penyakit
+        const pestsData = [
+            {
+                name: "Kutu Daun, Thrips & Tungau",
+                badge: "Hama Penghisap",
+                badgeColor: "bg-amber-100 text-amber-800",
+                symptoms: "Daun muda mengeriting ke atas (seperti sendok) atau menggulung ke bawah, tanaman kerdil, dan terdapat serangga sangat kecil di balik daun.",
+                solution: "Semprot bagian bawah daun dengan pestisida nabati (ekstrak bawang putih, minyak mimba, atau larutan sabun cuci piring cair 1/2 sdt per liter air). Jika parah, gunakan insektisida/akarisida berbahan aktif abamektin."
+            },
+            {
+                name: "Lalat Buah (Bactrocera sp.)",
+                badge: "Hama Buah",
+                badgeColor: "bg-orange-100 text-orange-800",
+                symptoms: "Terdapat titik hitam kecil bekas tusukan pada kulit buah, buah menguning sebelum waktunya, membusuk basah, berulat di dalamnya, lalu rontok.",
+                solution: "Pasang perangkap lalat buah menggunakan botol bekas yang diberi kapas beraroma petrogenol (atau kapur barus). Segera kumpulkan dan musnahkan buah yang jatuh/busuk."
+            },
+            {
+                name: "Antraknosa (Patek)",
+                badge: "Penyakit Jamur",
+                badgeColor: "bg-chili-100 text-chili-800",
+                symptoms: "Muncul bercak hitam melingkar cekung seperti terbakar pada buah cabai, lama-kelamaan buah mengering dan keriput.",
+                solution: "Segera petik dan bakar/kubur buah yang terinfeksi agar spora jamur tidak menyebar. Kurangi kelembapan area tanam dan semprot fungisida (mankozeb atau propineb)."
+            },
+            {
+                name: "Layu Fusarium & Layu Bakteri",
+                badge: "Penyakit Akar/Batang",
+                badgeColor: "bg-stone-200 text-stone-800",
+                symptoms: "Daun mendadak layu terkulai di siang hari padahal media tanam basah, kemudian tanaman mati permanen dalam beberapa hari.",
+                solution: "Segera cabut tanaman yang sakit beserta tanah di sekitarnya agar tidak menular ke tanaman sehat. Perbaiki drainase dan aplikasikan agen hayati Trichoderma."
+            }
+        ];
+
+        // Data Checklist
+        const checklistItems = [
+            { id: "chk-1", text: "Cek kelembapan media tanam (siram pagi/sore jika kering)", freq: "Harian" },
+            { id: "chk-2", text: "Periksa bagian bawah daun dari kutu kebul, thrips, & tungau", freq: "2-3 Hari" },
+            { id: "chk-3", text: "Buang daun tua yang menguning di bagian bawah batang", freq: "Mingguan" },
+            { id: "chk-4", text: "Rempel tunas air yang tumbuh di bawah cabang Y", freq: "Mingguan" },
+            { id: "chk-5", text: "Kocor pupuk NPK / susulan sesuai fase pertumbuhan", freq: "10-14 Hari" },
+            { id: "chk-6", text: "Cek ikatan ajir dan periksa buah yang busuk/rontok", freq: "Mingguan" }
+        ];
+
+        let currentCalcPhase = 'vegetatif';
+
+        // Fungsi Render Tahapan Perawatan
+        function selectStage(index) {
+            const stage = stagesData[index];
+            const buttons = document.querySelectorAll('.stage-btn');
+            
+            buttons.forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = "stage-btn active whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-leaf-700 text-white shadow-sm";
+                } else {
+                    btn.className = "stage-btn whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-stone-600 hover:bg-stone-100 border border-stone-200";
+                }
+            });
+
+            const pointsHtml = stage.points.map(p => `
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-100">
+                    <h4 class="font-bold text-stone-900 text-base mb-1.5 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-leaf-600"></span>
+                        ${p.heading}
+                    </h4>
+                    <p class="text-stone-600 text-sm leading-relaxed">${p.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('stage-display').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-stone-100 pb-5">
+                        <div class="w-12 h-12 rounded-2xl bg-leaf-100 text-leaf-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="${stage.icon}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-stone-900">${stage.title}</h3>
+                            <p class="text-stone-500 text-sm mt-0.5">${stage.subtitle}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        ${pointsHtml}
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-4 flex items-start gap-3">
+                        <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div class="text-sm text-amber-900">
+                            <span class="font-bold">Tips Praktis:</span> ${stage.tip}
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Fungsi Kalkulator Media & Pupuk
+        function setCalcPhase(phase) {
+            currentCalcPhase = phase;
+            const btnVeg = document.getElementById('btn-phase-veg');
+            const btnGen = document.getElementById('btn-phase-gen');
+
+            if (phase === 'vegetatif') {
+                btnVeg.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-leaf-600 text-white border border-leaf-500 transition-all";
+                btnGen.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 border border-stone-600 hover:bg-stone-700 transition-all";
+            } else {
+                btnGen.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-chili-600 text-white border border-chili-500 transition-all";
+                btnVeg.className = "px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-stone-800 text-stone-300 border border-stone-600 hover:bg-stone-700 transition-all";
+            }
+            calculateNeeds();
+        }
+
+        function calculateNeeds() {
+            const countInput = document.getElementById('plant-count');
+            let count = parseInt(countInput.value);
+            if (isNaN(count) || count < 1) count = 1;
+
+            // Asumsi 1 polybag ukuran 35x35 membutuhkan ~10 liter total media (5L tanah, 2.5L kompos, 2.5L sekam)
+            const soil = (count * 5).toLocaleString('id-ID');
+            const compost = (count * 2.5).toLocaleString('id-ID');
+            const husk = (count * 2.5).toLocaleString('id-ID');
+
+            document.getElementById('res-soil').textContent = soil;
+            document.getElementById('res-compost').textContent = compost;
+            document.getElementById('res-husk').textContent = husk;
+
+            // Pupuk: ~5 gram (1 sdt) dilarutkan ke 1 liter air (cukup untuk 4-5 tanaman @200-250ml)
+            // Untuk mempermudah skala rumahan: 250ml air per tanaman = 0.25 liter/tanaman, dosis 5g/liter air
+            const waterLiters = Math.max(1, Math.ceil(count * 0.25));
+            const fertGrams = waterLiters * 5;
+
+            document.getElementById('res-water').textContent = waterLiters.toLocaleString('id-ID');
+            document.getElementById('res-fert-gram').textContent = fertGrams.toLocaleString('id-ID');
+
+            if (currentCalcPhase === 'vegetatif') {
+                document.getElementById('res-fert-type').textContent = "Pupuk NPK 16-16-16 (Pertumbuhan Daun & Akar)";
+                document.getElementById('res-fert-note').textContent = "Kocorkan ±250 ml larutan ke pangkal batang setiap 10–14 hari sekali.";
+            } else {
+                document.getElementById('res-fert-type').textContent = "Pupuk MKP / KNO3 Putih / NPK Grower (Pembungaan & Buah)";
+                document.getElementById('res-fert-note').textContent = "Kocorkan ±250 ml larutan untuk mencegah bunga rontok & memperbesar buah.";
+            }
+        }
+
+        // Fungsi Render & Filter Hama
+        function renderPests(filterText = "") {
+            const grid = document.getElementById('pest-grid');
+            const query = filterText.toLowerCase();
+
+            const filtered = pestsData.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.symptoms.toLowerCase().includes(query) || 
+                p.solution.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-white rounded-2xl border border-stone-200">
+                        <p class="text-stone-500 text-sm">Tidak ditemukan gejala atau hama yang cocok dengan kata kunci "<strong>${filterText}</strong>".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(pest => `
+                <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-bold text-lg text-stone-900">${pest.name}</h3>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 ${pest.badgeColor}">${pest.badge}</span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-chili-50/70 border border-chili-100 rounded-xl p-3">
+                                <span class="font-semibold text-chili-800 block text-xs uppercase tracking-wider mb-1">Gejala pada Tanaman:</span>
+                                <p class="text-stone-700 leading-relaxed">${pest.symptoms}</p>
+                            </div>
+                            <div class="bg-leaf-50/70 border border-leaf-100 rounded-xl p-3">
+                                <span class="font-semibold text-leaf-800 block text-xs uppercase tracking-wider mb-1">Cara Penanganan:</span>
+                                <p class="text-stone-700 leading-relaxed">${pest.solution}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPests() {
+            const val = document.getElementById('pest-search').value;
+            renderPests(val);
+        }
+
+        // Fungsi Checklist Interaktif
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            container.innerHTML = checklistItems.map(item => `
+                <label for="${item.id}" class="flex items-center justify-between gap-3 p-4 rounded-xl border border-stone-200 hover:bg-stone-50 cursor-pointer transition-colors select-none">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="${item.id}" onchange="toggleCheckStyle('${item.id}')" class="w-5 h-5 rounded text-leaf-600 focus:ring-leaf-500 border-stone-300 cursor-pointer">
+                        <span id="text-${item.id}" class="text-sm font-medium text-stone-700 transition-all">${item.text}</span>
+                    </div>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-stone-100 text-stone-600 shrink-0">${item.freq}</span>
+                </label>
+            `).join('');
+        }
+
+        function toggleCheckStyle(id) {
+            const checkbox = document.getElementById(id);
+            const textEl = document.getElementById(`text-${id}`);
+            if (checkbox.checked) {
+                textEl.classList.add('line-through', 'text-stone-400');
+                textEl.classList.remove('text-stone-700');
+            } else {
+                textEl.classList.remove('line-through', 'text-stone-400');
+                textEl.classList.add('text-stone-700');
+            }
+        }
+
+        function resetChecklist() {
+            checklistItems.forEach(item => {
+                const cb = document.getElementById(item.id);
+                if (cb) {
+                    cb.checked = false;
+                    toggleCheckStyle(item.id);
+                }
+            });
+        }
+
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Inisialisasi Halaman
+        window.addEventListener('DOMContentLoaded', () => {
+            selectStage(0);
+            calculateNeeds();
+            renderPests();
+            renderChecklist();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
